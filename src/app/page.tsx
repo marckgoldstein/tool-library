@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { and, eq, isNull } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db } from "@/db";
@@ -22,6 +23,8 @@ export default async function HomePage() {
       </>
     );
   }
+
+  if (session.user.needsWelcome) redirect("/welcome");
 
   const groups = await db
     .select({ id: communities.id, name: communities.name })
