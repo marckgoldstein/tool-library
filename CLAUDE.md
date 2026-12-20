@@ -1,6 +1,6 @@
 # Working on the Tool Library
 
-Source of truth for requirements: PRD v1.0 (see README). Decisions are numbered D1–D37; stories S1–S24.
+Source of truth for requirements: PRD v1.0 (see README). Decisions are numbered D1–D38 (D38: co-op portal sign-in, see README); stories S1–S24.
 Don't change a signed-off rule silently: propose it, and log it as the next D-number.
 
 ## Commands

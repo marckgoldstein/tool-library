@@ -6,23 +6,26 @@ import { SubmitButton } from "@/components/submit-button";
 import { TimezoneField } from "@/components/timezone-field";
 import { useKeptFormAction } from "@/components/use-kept-form";
 import type { Notice } from "@/content/notices";
-import { joinAction, type JoinState } from "./actions";
+import type { JoinState } from "./actions";
 
 const initial: JoinState = { status: "idle" };
 
+/** The join form: profile and required notices. Used by invite links and by co-op portal sign-in (/welcome). */
 export function JoinForm({
-  token,
+  action,
+  submitLabel,
   suggestedName,
   notices,
   generalAreaMax,
 }: {
-  token: string;
+  action: (prev: JoinState, formData: FormData) => Promise<JoinState>;
+  submitLabel: string;
   suggestedName: string;
   notices: Notice[];
   generalAreaMax: number;
 }) {
   // Kept form: after a server error, typed values and the chosen photo stay in place.
-  const { state, formAction, onSubmit, pending } = useKeptFormAction(joinAction.bind(null, token), initial);
+  const { state, formAction, onSubmit, pending } = useKeptFormAction(action, initial);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (state.status === "error") errorRef.current?.focus();
@@ -131,7 +134,7 @@ export function JoinForm({
       </fieldset>
 
       <SubmitButton pendingLabel="Joining…" pending={pending}>
-        Join and email me a sign-in link
+        {submitLabel}
       </SubmitButton>
     </form>
   );

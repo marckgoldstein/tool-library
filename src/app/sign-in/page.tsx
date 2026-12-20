@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { auth, signIn } from "@/auth";
+import { auth, coopPortal, signIn } from "@/auth";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -16,8 +16,25 @@ async function sendLink(formData: FormData) {
   redirect("/sign-in/check-email");
 }
 
+async function signInWithCoop() {
+  "use server";
+  await signIn("coop", { redirectTo: "/" });
+}
+
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   if ((await auth())?.user) redirect("/");
+  if (coopPortal) {
+    // D38: sign-in goes through the co-op portal; there's no emailed link here.
+    return (
+      <>
+        <h1>Sign in</h1>
+        <p>The Tool Library is part of {coopPortal.name}. Sign in with your co-op membership.</p>
+        <form action={signInWithCoop}>
+          <button type="submit">Sign in with {coopPortal.name}</button>
+        </form>
+      </>
+    );
+  }
   const { error } = await searchParams;
   const invalid = error === "email";
   return (

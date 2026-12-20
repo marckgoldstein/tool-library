@@ -4,6 +4,7 @@ import { auth } from "@/auth";
 import { FormValidation } from "@/components/form-validation";
 import { JOIN_NOTICES } from "@/content/notices";
 import { GENERAL_AREA_MAX, lookupInvite } from "@/server/invitations/service";
+import { joinAction } from "./actions";
 import { JoinForm } from "./join-form";
 
 export const metadata: Metadata = { title: "Join", robots: { index: false }, referrer: "no-referrer" };
@@ -55,7 +56,8 @@ export default async function JoinPage({ params }: { params: Promise<{ token: st
       )}
       <FormValidation />
       <JoinForm
-        token={token}
+        action={joinAction.bind(null, token)}
+        submitLabel="Join and email me a sign-in link"
         suggestedName={invitation.inviteeName}
         notices={JOIN_NOTICES}
         generalAreaMax={GENERAL_AREA_MAX}
